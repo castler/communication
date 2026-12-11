@@ -67,7 +67,7 @@ jobs:
             echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
             echo "is_tag=true" >> "$GITHUB_OUTPUT"
             echo "should_deploy=true" >> "$GITHUB_OUTPUT"
-          elif [[ "${GITHUB_REF}" == refs/heads/main ]]; then
+          elif [[ "${GITHUB_REF}" == refs/heads/main || "${GITHUB_REF}" == refs/heads/test/experimental-pages-deployment ]]; then
             echo "version=latest" >> "$GITHUB_OUTPUT"
             echo "is_tag=false" >> "$GITHUB_OUTPUT"
             echo "should_deploy=true" >> "$GITHUB_OUTPUT"
@@ -105,7 +105,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ (github.event_name == 'pull_request' || github.ref == 'refs/heads/main') && github.sha || 'main' }}
+          ref: ${{ (github.event_name == 'pull_request' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/test/experimental-pages-deployment') && github.sha || 'main' }}
 
       - name: Set up Bazel
         uses: ./.github/actions/00_infrastructure/prepare_bazel_environment
@@ -139,7 +139,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ github.ref == 'refs/heads/main' && github.sha || 'main' }}
+          ref: ${{ (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/test/experimental-pages-deployment') && github.sha || 'main' }}
 
       - name: Set up Bazel
         uses: ./.github/actions/00_infrastructure/prepare_bazel_environment
